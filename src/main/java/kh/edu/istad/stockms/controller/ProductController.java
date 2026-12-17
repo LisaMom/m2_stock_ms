@@ -31,13 +31,13 @@ public class ProductController {
         return productService.getAllWithPaging(pageNumber, pageSize);
     }
 
-    @GetMapping("/available")
-    public List<ProductResponse> findAvailableProducts(
-            @RequestParam(defaultValue = "true") Boolean isAvailable,
-            @RequestParam(defaultValue = "0") double minPrice
-    ) {
-        return productService.findAvailableProducts(isAvailable, minPrice);
-    }
+//    @GetMapping("/available")
+//    public List<ProductResponse> findAvailableProducts(
+//            @RequestParam(defaultValue = "true") Boolean isAvailable,
+//            @RequestParam(defaultValue = "0") double minPrice
+//    ) {
+//        return productService.findAvailableProducts(isAvailable, minPrice);
+//    }
 
     @GetMapping("/exists")
     public boolean existsByName(@RequestParam String name) {

@@ -15,7 +15,7 @@ public interface ProductService {
 
     ProductResponse getById(Integer id);
 
-    List<ProductResponse> findAvailableProducts(Boolean isAvailable, double minPrice);
+//    List<ProductResponse> findAvailableProducts(Boolean isAvailable, double minPrice);
 
     ProductResponse create(ProductCreateRequest productCreateRequest);
 

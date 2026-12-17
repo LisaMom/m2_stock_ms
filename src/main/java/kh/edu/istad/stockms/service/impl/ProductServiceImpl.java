@@ -52,13 +52,13 @@ public class ProductServiceImpl implements ProductService {
                 ));
     }
 
-    @Override
-    public List<ProductResponse> findAvailableProducts(Boolean isAvailable, double minPrice) {
-        return productRepository.findAvailableProduct(isAvailable, minPrice)
-                .stream()
-                .map(productMapper::mapProductToProductResponse)
-                .toList();
-    }
+//    @Override
+//    public List<ProductResponse> findAvailableProducts(Boolean isAvailable, double minPrice) {
+//        return productRepository.findAvailableProduct(isAvailable, minPrice)
+//                .stream()
+//                .map(productMapper::mapProductToProductResponse)
+//                .toList();
+//    }
 
     @Override
     public ProductResponse create(ProductCreateRequest productCreateRequest) {
@@ -78,8 +78,8 @@ public class ProductServiceImpl implements ProductService {
         Product product = findProductOrThrow(id);
         product.setName(productUpdateRequest.name());
         product.setDescription(productUpdateRequest.description());
-        product.setPrice(productUpdateRequest.price());
-        product.setQuantity(productUpdateRequest.quantity());
+        product.setPriceOut(productUpdateRequest.price());
+//        product.setQuantity(productUpdateRequest.quantity());
         if (productUpdateRequest.isAvailable() != null) {
             product.setIsAvailable(productUpdateRequest.isAvailable());
         }

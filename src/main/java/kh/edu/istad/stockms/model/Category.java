@@ -11,13 +11,17 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "m2_categories")
+@Table(name = "categories")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String name;
     private String icon;
+
+    @ManyToOne
+    @JoinColumn(name = "parent_categories_id")
+    private Category parentCategory;
 
     @OneToMany(mappedBy = "category")
     private List<Product> products;
